@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="leg2v6esp32">
+  <xacro:include filename="leg2v6esp32.urdf" />
+  <xacro:include filename="leg2v6esp32_sensors.urdf.xacro" />
+  <xacro:arg name="use_ros2_control" default="false" />
+  <xacro:property name="use_ros2_control" value="$(arg use_ros2_control)" />
+  <xacro:if value="$(arg use_ros2_control)">
+    <xacro:include filename="leg2v6esp32_ros2_control.xacro" />
+  </xacro:if>
+</robot>
