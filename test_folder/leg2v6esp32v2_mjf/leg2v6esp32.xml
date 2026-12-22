@@ -1,0 +1,176 @@
+<mujoco model="leg2v6esp32v2">
+  <default>
+    <default class="robot">
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom contype="0" conaffinity="1" group="3" />
+      </default>
+    </default>
+    <default class="floor">
+      <geom type="plane" size="0 0 0.05" material="groundplane" />
+    </default>
+  </default>
+
+  <compiler angle="radian" meshdir="." balanceinertia="true" />
+
+  <visual>
+    <global offwidth="3840" offheight="2160" />
+  </visual>
+
+  <worldbody>
+    <body name="base_link" childclass="robot" pos="0 0 0.185">
+      <geom name="base_link_collision" pos="0.124441 0.00494007 0.06965" quat="0 -0.7071 0.7071 0" type="mesh" mesh="base_link_collision_col_basev3_urdf002_col_obj" class="collision" />
+      <geom name="base_link_visual_0" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="base_link_merged_base" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+      <body name="right_dye_link" pos="0.0824707 -0.0329314 0.0373" quat="0.0049 -0.0049 -0.7071 -0.7071">
+        <inertial pos="0.0 0.0 0.00117861" mass="0.004799381845216" diaginertia="2.91594351e-07 2.785565239e-07 5.411808992e-07" />
+        <joint name="right_dye_joint" type="hinge" range="-3.141592653589793 3.141592653589793" axis="0 0 1" />
+        <geom name="right_dye_link_collision" pos="-0.0659756 0.21163 -0.0018" type="mesh" mesh="right_dye_link_collision_col_horn_29_64mm004_col_obj" class="collision" />
+        <geom name="right_dye_link_visual" pos="-0.0659756 0.21163 -0.0018" type="mesh" mesh="right_dye_link_horn_29_64mm" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+        <body name="right_upper_leg_link" pos="0.0113951 0.00557785 -0.0018" quat="0.0049 0.0049 0.7071 0.7071">
+          <inertial pos="0.0108394 -0.00790274 -0.0360442" quat="0.7071 0.7071 0 0" mass="0.013090445255807" diaginertia="4.1994738141e-06 1.6583145117e-06 4.4703194197e-06" />
+          <geom name="right_upper_leg_link_collision" pos="0.0108951 0.0 -0.0275778" quat="0.7071 0.7071 0 0" type="mesh" mesh="right_upper_leg_link_collision_col_bend_leg_ext002_col_obj" class="collision" />
+          <geom name="right_upper_leg_link_visual" pos="0.0108951 0.0 -0.0275778" quat="0.7071 0.7071 0 0" type="mesh" mesh="right_upper_leg_link_bend_leg_ext1" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+          <body name="right_middle_leg_link" pos="-0.00160493 -0.0224601 -0.0415778" quat="0.5 -0.5 0.5 -0.5">
+            <inertial pos="-0.0104192 0.078498 -0.0175827" quat="0 -1 0 0" mass="0.0762772316170025" diaginertia="4.73580764655e-05 1.66941845244e-05 4.43472178952e-05" />
+            <geom name="right_middle_leg_link_collision" pos="-0.0285 0.027 0.0" quat="0 -1 0 0" type="mesh" mesh="right_middle_leg_link_collision_col_lr_legv1_urdf003_col_obj" class="collision" />
+            <geom name="right_middle_leg_link_visual_0" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="right_middle_leg_link_merged_right" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+            <body name="right_knee_link" pos="-0.0105 0.0742436 -0.0470365" quat="0.0255 0 0 0.9997">
+              <inertial pos="0.0 0.0 0.00117861" mass="0.004799381845216" diaginertia="2.91594351e-07 2.785565239e-07 5.411808992e-07" />
+              <joint name="right_knee_joint" type="hinge" range="-3.141592653589793 3.141592653589793" axis="0 0 1" />
+              <geom name="right_knee_link_collision" pos="-0.0659756 0.21163 -0.0018" type="mesh" mesh="right_knee_link_collision_col_horn_29_64mm004_col_obj002" class="collision" />
+              <geom name="right_knee_link_visual" pos="-0.0659756 0.21163 -0.0018" type="mesh" mesh="right_dye_link_horn_29_64mm" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+              <body name="right_lower_link" pos="0.01 0.005 -0.0018" quat="0 0 0 -1">
+                <inertial pos="0.0226434 0.0714242 -0.00350167" quat="0 -1 0 0" mass="0.0762772320593608" diaginertia="3.31928501131e-05 2.15159632747e-05 4.1864044504e-05" />
+                <geom name="right_lower_link_collision" pos="0.0095 0.027 0.0" quat="0 -1 0 0" type="mesh" mesh="right_lower_link_collision_col_lower_legv2_righturdf003_col_obj" class="collision" />
+                <geom name="right_lower_link_visual_0" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="right_lower_link_merged_right" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+                <body name="right_foot_link" pos="0.01445 0.10455 -0.0035" quat="0.7071 0.7071 0 0">
+                  <inertial pos="0.0 0.0 -0.0118606" mass="0.0180045429994215" diaginertia="1.4535322252e-06 5.4711322284e-06 6.6987192338e-06" />
+                  <joint name="right_foot_joint" type="hinge" range="-3.141592653589793 3.141592653589793" axis="0 0 1" />
+                  <geom name="right_foot_link_collision_0" pos="1.7326e-05 -2.1717e-05 -0.0035" type="mesh" mesh="right_foot_link_collision_col_footv2small002_col_obj" class="collision" />
+                  <geom name="right_foot_link_collision_1" pos="1.7326e-05 -2.1717e-05 -0.0035" type="mesh" mesh="right_foot_link_collision_col_footv2small002_col_obj003" class="collision" />
+                  <geom name="right_foot_link_visual" pos="1.7326e-05 -2.1717e-05 -0.0035" type="mesh" mesh="right_foot_link_footv2small" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="left_dye_link" pos="0.161671 -0.0329848 0.03755" quat="0.0099 -0.0099 0.707 0.707">
+        <inertial pos="0.0 0.0 0.00117861" mass="0.004799381845216" diaginertia="2.91594351e-07 2.785565239e-07 5.411808992e-07" />
+        <joint name="left_dye_joint" type="hinge" range="-3.141592653589793 3.141592653589793" axis="0 0 1" />
+        <geom name="left_dye_link_collision" pos="-0.0659756 0.21163 -0.0018" type="mesh" mesh="left_dye_link_collision_col_horn_29_64mm004_col_obj001" class="collision" />
+        <geom name="left_dye_link_visual" pos="-0.0659756 0.21163 -0.0018" type="mesh" mesh="right_dye_link_horn_29_64mm" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+        <body name="left_upper_leg_link" pos="0.0113951 0.00557785 -0.0018" quat="0.0097 0.0097 -0.707 -0.707">
+          <inertial pos="0.0108394 -0.00790274 -0.0360442" quat="0.7071 0.7071 0 0" mass="0.013090445255807" diaginertia="4.1994738141e-06 1.6583145117e-06 4.4703194197e-06" />
+          <geom name="left_upper_leg_link_collision" pos="0.0108951 0.0 -0.0275778" quat="0.7071 0.7071 0 0" type="mesh" mesh="left_upper_leg_link_collision_col_bend_leg_ext002_col_obj001" class="collision" />
+          <geom name="left_upper_leg_link_visual" pos="0.0108951 0.0 -0.0275778" quat="0.7071 0.7071 0 0" type="mesh" mesh="right_upper_leg_link_bend_leg_ext1" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+          <body name="left_middle_leg_link" pos="0.0233951 -0.022 -0.0415778" quat="0.5 -0.5 -0.5 0.5">
+            <inertial pos="0.00958084 0.078498 -0.0175827" quat="0 -1 0 0" mass="0.0762772316170025" diaginertia="4.73580764655e-05 1.66941845244e-05 4.43472178952e-05" />
+            <geom name="left_middle_leg_link_collision" pos="-0.0085 0.027 0.0" quat="0 -1 0 0" type="mesh" mesh="left_middle_leg_link_collision_col_lr_legv1_urdf003_col_obj001" class="collision" />
+            <geom name="left_middle_leg_link_visual_0" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="left_middle_leg_link_merged_right" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+            <body name="left_knee_link" pos="0.0095 0.0742436 -0.0470365" quat="0.0057 0 0 1">
+              <inertial pos="0.0 0.0 0.00117861" mass="0.004799381845216" diaginertia="2.91594351e-07 2.785565239e-07 5.411808992e-07" />
+              <joint name="left_knee_joint" type="hinge" range="-3.141592653589793 3.141592653589793" axis="0 0 1" />
+              <geom name="left_knee_link_collision" pos="-0.0659756 0.21163 -0.0018" type="mesh" mesh="left_knee_link_collision_col_horn_29_64mm004_col_obj003" class="collision" />
+              <geom name="left_knee_link_visual" pos="-0.0659756 0.21163 -0.0018" type="mesh" mesh="right_dye_link_horn_29_64mm" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+              <body name="left_lower_leg_link" pos="-0.0107481 0.00398613 -0.0018" quat="-0.5029 -0.4971 -0.5029 0.4971">
+                <inertial pos="0.00337834 0.0211539 0.063789" quat="0.5087 -0.4912 0.5087 -0.4912" mass="0.0838477432781625" diaginertia="4.35890882527e-05 2.31776699337e-05 5.38790943706e-05" />
+                <geom name="left_lower_leg_link_collision" pos="0.0 0.0103343 0.0263628" quat="0.5087 -0.4912 0.5087 -0.4912" type="mesh" mesh="left_lower_leg_link_collision_col_lower_legv2_lefturdf002_col_obj" class="collision" />
+                <geom name="left_lower_leg_link_visual_0" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="left_lower_leg_link_merged_left" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+                <body name="left_foot_link" pos="0.00350247 0.0123495 0.0990274" quat="-0.0123 0.707 -0.707 -0.0123">
+                  <inertial pos="0.0 0.0 -0.00736064" mass="0.0180045429994215" diaginertia="1.4535322252e-06 5.4711322284e-06 6.6987192338e-06" />
+                  <joint name="left_foot_joint" type="hinge" range="-3.141592653589793 3.141592653589793" axis="0 0 1" />
+                  <geom name="left_foot_link_collision_0" pos="1.7326e-05 -2.1717e-05 -0.0035" type="mesh" mesh="left_foot_link_collision_col_footv2small002_col_obj001" class="collision" />
+                  <geom name="left_foot_link_collision_1" pos="1.7326e-05 -2.1717e-05 -0.0035" type="mesh" mesh="left_foot_link_collision_col_footv2small002_col_obj002" class="collision" />
+                  <geom name="left_foot_link_collision_2" pos="1.7326e-05 -2.1717e-05 -0.0035" type="mesh" mesh="left_foot_link_collision_col_real_l_footv2small004__col_obj" class="collision" />
+                  <geom name="left_foot_link_visual" pos="1.7326e-05 -2.1717e-05 -0.0035" type="mesh" mesh="right_foot_link_footv2small" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="imu_link" pos="0.164861 0.0468905 0.06965" quat="0.7071 0 0 -0.7071">
+         <site name="imu" pos="0 0 0"/>
+        <inertial pos="0.0318413 -0.00975547 0.00532106" mass="0.0248702221207605" diaginertia="1.8946556386e-06 3.2024929363e-06 4.7842352558e-06" />
+        <geom name="imu_link_collision_0" pos="0.0317344 -0.0652332 0.0015" type="mesh" mesh="imu_link_collision_col_breadbord170p_mpu6052_col_obj" class="collision" />
+        <geom name="imu_link_collision_1" pos="0.0317344 -0.0652332 0.0015" type="mesh" mesh="imu_link_collision_col_breadbord170p_mpu6052_col_obj001" class="collision" />
+        <geom name="imu_link_visual_0" pos="0 0 0" type="mesh" mesh="imu_link_merged_imu" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+      </body>
+      <body name="aa_batteryholder_link" pos="0.0848607 0.0468905 0.06965" quat="0.7071 0 0 -0.7071">
+        <inertial pos="-0.0437912 0.00796974 0.0177344" mass="0.0213460376227748" diaginertia="1.64375666622e-05 1.2026914822e-05 1.48938190502e-05" />
+        <geom name="aa_batteryholder_link_collision" pos="-0.0791759 -0.00959555 0.0" type="mesh" mesh="aa_batteryholder_link_collision_col__4xaa_battery_holder001_col_obj" class="collision" />
+        <geom name="aa_batteryholder_link_visual" pos="-0.0791759 -0.00959555 0.0" type="mesh" mesh="aa_batteryholder_link_4xaa_battery_holder001" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+      </body>
+      <body name="uno_board_link" pos="0.144861 -0.0731095 0.06965" quat="0.7071 0 0 -0.7071">
+        <inertial pos="0.00202069 -0.0004805 0.0113918" quat="0.7071 0 0 -0.7071" mass="0.1944954022014858" diaginertia="5.29938136353e-05 3.2759467561e-05 7.00205724153e-05" />
+        <geom name="uno_board_link_collision" pos="0.112749 -4.36287e-05 0.0" quat="0.7071 0 0 -0.7071" type="mesh" mesh="uno_board_link_collision_col_orp_uno_parts001_col_obj" class="collision" />
+        <geom name="uno_board_link_visual_0" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="uno_board_link_merged_uno" material="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" class="visual" />
+      </body>
+      <freejoint name="floating_base" />
+    </body>
+    <light pos="0 0 2." dir="0 0 -1" directional="true" />
+    <geom name="floor" class="floor" size="0 0 0.05" />
+  </worldbody>
+
+  <asset>
+    <material name="col_basev3_urdf002_col_obj_ref_col_basev3_urdf002_col_obj_shape001" rgba="0.67843137 0.70980392 0.74117647 1.0" />
+    <mesh name="right_dye_link_horn_29_64mm" file="meshes/leg2v6esp32v2/meshes/horn_29_64mm.obj" />
+    <mesh name="right_upper_leg_link_bend_leg_ext1" file="meshes/leg2v6esp32v2/meshes/bend_leg_ext1.obj" />
+    <mesh name="right_foot_link_footv2small" file="meshes/leg2v6esp32v2/meshes/footv2small.obj" />
+    <mesh name="aa_batteryholder_link_4xaa_battery_holder001" file="meshes/leg2v6esp32v2/meshes/4xaa_battery_holder001.obj" />
+    <mesh name="base_link_collision_col_basev3_urdf002_col_obj" file="meshes/leg2v6esp32v2/meshes/col_basev3_urdf002_col_obj.stl" />
+    <mesh name="right_dye_link_collision_col_horn_29_64mm004_col_obj" file="meshes/leg2v6esp32v2/meshes/col_horn_29_64mm004_col_obj.stl" />
+    <mesh name="right_upper_leg_link_collision_col_bend_leg_ext002_col_obj" file="meshes/leg2v6esp32v2/meshes/col_bend_leg_ext002_col_obj.stl" />
+    <mesh name="right_middle_leg_link_collision_col_lr_legv1_urdf003_col_obj" file="meshes/leg2v6esp32v2/meshes/col_lr_legv1_urdf003_col_obj.stl" />
+    <mesh name="right_knee_link_collision_col_horn_29_64mm004_col_obj002" file="meshes/leg2v6esp32v2/meshes/col_horn_29_64mm004_col_obj002.stl" />
+    <mesh name="right_lower_link_collision_col_lower_legv2_righturdf003_col_obj" file="meshes/leg2v6esp32v2/meshes/col_lower_legv2_righturdf003_col_obj.stl" />
+    <mesh name="right_foot_link_collision_col_footv2small002_col_obj" file="meshes/leg2v6esp32v2/meshes/col_footv2small002_col_obj.stl" />
+    <mesh name="right_foot_link_collision_col_footv2small002_col_obj003" file="meshes/leg2v6esp32v2/meshes/col_footv2small002_col_obj003.stl" />
+    <mesh name="left_dye_link_collision_col_horn_29_64mm004_col_obj001" file="meshes/leg2v6esp32v2/meshes/col_horn_29_64mm004_col_obj001.stl" />
+    <mesh name="left_upper_leg_link_collision_col_bend_leg_ext002_col_obj001" file="meshes/leg2v6esp32v2/meshes/col_bend_leg_ext002_col_obj001.stl" />
+    <mesh name="left_middle_leg_link_collision_col_lr_legv1_urdf003_col_obj001" file="meshes/leg2v6esp32v2/meshes/col_lr_legv1_urdf003_col_obj001.stl" />
+    <mesh name="left_knee_link_collision_col_horn_29_64mm004_col_obj003" file="meshes/leg2v6esp32v2/meshes/col_horn_29_64mm004_col_obj003.stl" />
+    <mesh name="left_lower_leg_link_collision_col_lower_legv2_lefturdf002_col_obj" file="meshes/leg2v6esp32v2/meshes/col_lower_legv2_lefturdf002_col_obj.stl" />
+    <mesh name="left_foot_link_collision_col_footv2small002_col_obj001" file="meshes/leg2v6esp32v2/meshes/col_footv2small002_col_obj001.stl" />
+    <mesh name="left_foot_link_collision_col_footv2small002_col_obj002" file="meshes/leg2v6esp32v2/meshes/col_footv2small002_col_obj002.stl" />
+    <mesh name="left_foot_link_collision_col_real_l_footv2small004__col_obj" file="meshes/leg2v6esp32v2/meshes/col_real_l_footv2small004__col_obj.stl" />
+    <mesh name="imu_link_collision_col_breadbord170p_mpu6052_col_obj" file="meshes/leg2v6esp32v2/meshes/col_breadbord170p_mpu6052_col_obj.stl" />
+    <mesh name="imu_link_collision_col_breadbord170p_mpu6052_col_obj001" file="meshes/leg2v6esp32v2/meshes/col_breadbord170p_mpu6052_col_obj001.stl" />
+    <mesh name="aa_batteryholder_link_collision_col__4xaa_battery_holder001_col_obj" file="meshes/leg2v6esp32v2/meshes/col__4xaa_battery_holder001_col_obj.stl" />
+    <mesh name="uno_board_link_collision_col_orp_uno_parts001_col_obj" file="meshes/leg2v6esp32v2/meshes/col_orp_uno_parts001_col_obj.stl" />
+    <mesh name="base_link_merged_base" file="meshes/leg2v6esp32v2/meshes/base_link_merged_base.obj" />
+    <mesh name="right_middle_leg_link_merged_right" file="meshes/leg2v6esp32v2/meshes/right_middle_leg_link_merged_right.obj" />
+    <mesh name="right_lower_link_merged_right" file="meshes/leg2v6esp32v2/meshes/right_lower_link_merged_right.obj" />
+    <mesh name="left_middle_leg_link_merged_right" file="meshes/leg2v6esp32v2/meshes/left_middle_leg_link_merged_right.obj" />
+    <mesh name="left_lower_leg_link_merged_left" file="meshes/leg2v6esp32v2/meshes/left_lower_leg_link_merged_left.obj" />
+    <mesh name="imu_link_merged_imu" file="meshes/leg2v6esp32v2/meshes/imu_link_merged_imu.obj" />
+    <mesh name="uno_board_link_merged_uno" file="meshes/leg2v6esp32v2/meshes/uno_board_link_merged_uno.obj" />
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+  </asset>
+
+  <actuator>
+    <motor name="right_dye_joint" joint="right_dye_joint" />
+    <motor name="left_dye_joint" joint="left_dye_joint" />
+    <motor name="right_knee_joint" joint="right_knee_joint" />
+    <motor name="right_foot_joint" joint="right_foot_joint" />
+    <motor name="left_knee_joint" joint="left_knee_joint" />
+    <motor name="left_foot_joint" joint="left_foot_joint" />
+  </actuator>
+
+
+<sensor>
+<gyro name="gyro" site="imu"/>
+<accelerometer name="accel" site="imu"/>
+</sensor>
+
+
+
+  <visual>
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+</mujoco>
